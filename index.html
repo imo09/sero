@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>sero</title>
+  <meta name="description" content="sero, assistente per fare la valigia. Uno strumento semplice di Nautargo.">
+  <meta name="theme-color" content="#ECE1D1" id="tc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B3036'/%3E%3Ccircle cx='16' cy='21' r='7' fill='%23DD7A3B'/%3E%3Crect x='3' y='21' width='26' height='9' fill='%232B3036'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <style>
+    html, body { margin: 0; padding: 0; background: #ECE1D1; overscroll-behavior-y: none; }
+    #root { min-height: 100dvh; }
+  </style>
+  <script>
+    /* allinea lo sfondo del documento al tema salvato: evita la banda chiara
+       in overscroll quando l'app e in tema Notte. Solo cosmetico. */
+    try {
+      var s = JSON.parse(localStorage.getItem("sero.state") || "null");
+      if (s && s.data && s.data.mode === "dark") {
+        document.documentElement.style.background = "#1A1E24";
+        document.addEventListener("DOMContentLoaded", function () {
+          document.body.style.background = "#1A1E24";
+          var m = document.getElementById("tc"); if (m) m.setAttribute("content", "#1A1E24");
+        });
+      }
+    } catch (e) { }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="./sero-0.14.1.js"></script>
+</body>
+</html>
